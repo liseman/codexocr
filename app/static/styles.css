@@ -1,0 +1,13 @@
+:root { font-family: Inter, system-ui, sans-serif; color-scheme: light; }
+body { margin: 0; background: #f6f7fb; color: #111; }
+header { padding: 1rem; background: #fff; display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid #e6e8ef; }
+h1 { margin: 0; font-size: 1.1rem; }
+main { display: grid; gap: 1rem; padding: 1rem; max-width: 920px; margin: auto; }
+.card { background: #fff; border-radius: 10px; padding: .9rem; border: 1px solid #e6e8ef; }
+form { display: flex; gap: .5rem; flex-wrap: wrap; margin: .4rem 0; }
+input, button { padding: .55rem .7rem; border-radius: 8px; border: 1px solid #cfd4e2; }
+button, .btn { background: #0b63f6; color: #fff; border: none; text-decoration: none; cursor: pointer; }
+.review img, .thumb { max-width: 100%; border-radius: 8px; border: 1px solid #d4d8e5; }
+.page-card { border-top: 1px solid #e6e8ef; padding: .6rem 0; }
+.muted { color: #4f5c75; font-size: .92rem; }
+@media (min-width: 840px) { main { grid-template-columns: 1fr 1fr; } .card:first-child { grid-column: 1 / span 2; } }

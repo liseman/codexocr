@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adaptive Handwriting OCR</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Adaptive Handwriting OCR</h1>
+    {% if user %}
+      <div class="user-row">
+        <span>{{ user.name }} ({{ user.email }})</span>
+        <form action="/auth/logout" method="post"><button>Logout</button></form>
+      </div>
+    {% else %}
+      <div class="auth-row">
+        {% if google_enabled %}<a class="btn" href="/auth/google">Login with Google</a>{% endif %}
+        <form action="/auth/demo-login" method="post">
+          <input name="email" value="demo@local" />
+          <button>Demo Login</button>
+        </form>
+      </div>
+    {% endif %}
+  </header>
+
+  {% if user %}
+  <main>
+    <section class="card">
+      <h2>Add pages</h2>
+      <form id="uploadForm">
+        <input type="file" name="file" accept="image/*" capture="environment" required />
+        <input type="hidden" name="source_type" value="upload" />
+        <input type="text" name="source_name" placeholder="Source label" />
+        <button>Upload / Camera OCR</button>
+      </form>
+      <form id="photosForm">
+        <input name="image_url" placeholder="Google Photos image URL" required />
+        <input name="source_name" placeholder="Album or photo name" />
+        <button>Queue Google Photos link</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Search recognized text</h2>
+      <form id="searchForm">
+        <input id="searchInput" placeholder="Search text..." />
+        <button>Search</button>
+      </form>
+      <div id="searchResults"></div>
+    </section>
+
+    <section class="card">
+      <h2>Play mode (high-value feedback first)</h2>
+      <button id="nextReview">Load next uncertain page</button>
+      <div id="reviewPanel" class="review"></div>
+    </section>
+
+    <section class="card">
+      <h2>Library</h2>
+      <button id="refreshPages">Refresh pages</button>
+      <button id="exportModel">1-click export tuned model</button>
+      <div id="pagesList"></div>
+    </section>
+  </main>
+  {% endif %}
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
